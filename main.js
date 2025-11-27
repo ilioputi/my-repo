@@ -1,16 +1,11 @@
-const originalText = "Исходный текст этого параграфа";
-
-    // Получаем ссылку на элемент
-const textElement = document.getElementById('text-element');
-
-function changeText() {
-    textElement.textContent = "Текст был изменен!";
+function safeOutput() {
+  const inputValue = document.getElementById('user-input').value;
+  const safeDiv = document.getElementById('safe-output');
+  safeDiv.textContent = inputValue;
 }
 
-function addText() {
-    textElement.textContent += " (дополнено)";
-}
-
-function resetText() {
-    textElement.textContent = originalText;
+function unsafeOutput() {
+  const inputValue = document.getElementById('user-input').value;
+  const unsafeDiv = document.getElementById('unsafe-output');
+  unsafeDiv.innerHTML = inputValue;
 }
