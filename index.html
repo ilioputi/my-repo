@@ -6,15 +6,21 @@
     <title>Document</title>
 </head>
 <body>
-<div id="task4">
-    <h2>Задание 4: Управление стилями</h2>
-    <div id="style-demo" style="padding: 20px; border: 1px solid black;">
-        Этот блок будет менять стили
+<div id="task5">
+    <h2>Задание 5: Профиль пользователя</h2>
+    <div id="user-profile">
+        <h3 id="user-name">Иван Иванов</h3>
+        <p id="user-title">Студент</p>
+        <div id="user-bio">Люблю изучать JavaScript</div>
     </div>
-    <button onclick="changeColor()">Изменить цвет</button>
-    <button onclick="changeSize()">Изменить размер</button>
-    <button onclick="addBorder()">Добавить границу</button>
-    <button onclick="resetStyles()">Сбросить стили</button>
+    <input type="text" id="name-input" placeholder="Новое имя">
+    <button onclick="updateName()">Обновить имя</button>
+    <input type="text" id="title-input" placeholder="Новая должность">
+    <button onclick="updateTitle()">Обновить должность</button>
+    <textarea id="bio-input" placeholder="Новое описание"></textarea>
+    <button onclick="updateBio()">Обновить описание</button>
+    <button onclick="highlightProfile()">Подсветить профиль</button>
+    <button onclick="resetProfile()">Сбросить профиль</button>
 </div>
 
 <script src="main.js"></script>

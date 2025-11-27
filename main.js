@@ -1,43 +1,61 @@
-const originalStyles = {
-backgroundColor: '',
-width: '',
-height: '',
-borderRadius: '',
-boxShadow: ''
+const initialData = {
+name: document.getElementById('user-name').textContent,
+title: document.getElementById('user-title').textContent,
+bio: document.getElementById('user-bio').textContent,
+profileStyles: document.getElementById('user-profile').style.cssText
 };
 
-function changeColor() {
-    const element = document.getElementById('style-demo');
-    element.style.backgroundColor = 'lightblue';
-}
 
-function changeSize() {
-    const element = document.getElementById('style-demo');
-    element.style.width = '300px';
-    element.style.height = '100px';
-}
-
-function addBorder() {
-    const element = document.getElementById('style-demo');
-    element.style.borderRadius = '10px';
-    element.style.boxShadow = '2px 2px 10px rgba(0,0,0,0.3)';
-}
-
-function resetStyles() {
-    const element = document.getElementById('style-demo');
-    element.style.backgroundColor = originalStyles.backgroundColor;
-    element.style.width = originalStyles.width;
-    element.style.height = originalStyles.height;
-    element.style.borderRadius = originalStyles.borderRadius;
-    element.style.boxShadow = originalStyles.boxShadow;
+function updateName() {
+    const nameInput = document.getElementById('name-input');
+    const userName = document.getElementById('user-name');
+    const newName = nameInput.value.trim();
+    
+    if (newName) {
+        userName.textContent = newName;
+    }
 }
 
 
-window.onload = () => {
-    const element = document.getElementById('style-demo');
-    originalStyles.backgroundColor = element.style.backgroundColor;
-    originalStyles.width = element.style.width;
-    originalStyles.height = element.style.height;
-    originalStyles.borderRadius = element.style.borderRadius;
-    originalStyles.boxShadow = element.style.boxShadow;
-};
+function updateTitle() {
+    const titleInput = document.getElementById('title-input');
+    const userTitle = document.getElementById('user-title');
+    const newTitle = titleInput.value.trim();
+    
+    if (newTitle) {
+        userTitle.textContent = newTitle;
+    }
+}
+
+function updateBio() {
+    const bioInput = document.getElementById('bio-input');
+    const userBio = document.getElementById('user-bio');
+    const newBio = bioInput.value.trim();
+    
+    if (newBio) {
+        userBio.textContent = newBio;
+    }
+}
+
+function highlightProfile() {
+    const profile = document.getElementById('user-profile');
+    profile.style.border = '2px solid #f39c12'; 
+    profile.style.backgroundColor = '#fff8dc'; 
+    profile.style.padding = '10px';
+}
+
+
+function resetProfile() {
+    const profile = document.getElementById('user-profile');
+    const name = document.getElementById('user-name');
+    const title = document.getElementById('user-title');
+    const bio = document.getElementById('user-bio');
+    
+    
+    name.textContent = initialData.name;
+    title.textContent = initialData.title;
+    bio.textContent = initialData.bio;
+    
+    
+    profile.style.cssText = initialData.profileStyles;
+}
